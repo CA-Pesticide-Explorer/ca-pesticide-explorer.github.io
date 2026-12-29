@@ -1,37 +1,64 @@
 # California Pesticide Data Explorer
 
-Independent public-data dashboards for California pesticide use, sales, environmental monitoring, oversight, and public health. All data are drawn from official publicly available sources; these visualizations are not official agency products or health/risk assessments.
+An interactive, noncommercial proof of concept for making California's publicly released pesticide datasets easier to explore. Nine dashboards bring together pesticide use, sales, environmental monitoring, residue monitoring, enforcement and illness surveillance in one consistent interface.
+
+**[Explore the website](https://ca-pesticide-explorer.github.io/)** · [Gallery](https://ca-pesticide-explorer.github.io/viz-gallery.html) · [Maps](https://ca-pesticide-explorer.github.io/maps.html)
+
+> This is an independent prototype, not an official California Department of Pesticide Regulation (DPR) product or an agency endorsement. It uses publicly released data only. The dashboards are exploratory and are not regulatory compliance, exposure, or health-risk assessments.
 
 ## Dashboard portfolio
 
-- `california-pesticides.html` — California Pesticide Use Atlas
-- `1-3-d-fumigation.html` — 1,3-D Use & Fumigation Trends
-- `california-pesticide-sales.html` — California Pesticide Sales
-- `air-monitoring.html` — California Air Monitoring Network
-- `surface-water.html` — California Surface Water Pesticide Atlas
-- `groundwater.html` — California Groundwater Monitoring Atlas
-- `produce-residues.html` — Fresh Produce Pesticide Residue Explorer
-- `pesticide-enforcement.html` — Pesticide Enforcement & Compliance
-- `pesticide-illness.html` — Pesticide Illness Surveillance
+| Dashboard | Explore | Source & methodology |
+| --- | --- | --- |
+| Pesticide Use Atlas | [Map, active ingredient and COMTRS sections](https://ca-pesticide-explorer.github.io/california-pesticides.html) | [PUR public archive](https://files.cdpr.ca.gov/pub/outgoing/pur_archives/) · [Notes](data/pesticides/README.md) |
+| 1,3-D Use & Fumigation Trends | [Quarterly use, crops and regions](https://ca-pesticide-explorer.github.io/1-3-d-fumigation.html) | [DPR public 1,3-D summary](https://www.cdpr.ca.gov/environmental-monitoring/air-monitoring/) · [Notes](data/fumigation/README.md) |
+| Pesticide Sales | [Year-over-year pounds sold](https://ca-pesticide-explorer.github.io/california-pesticide-sales.html) | [MillPay public data](https://apps.cdpr.ca.gov/docs/mill/) · [Notes](data/mill/README.md) |
+| Air Monitoring Network | [Sampling, detections and monitoring trends](https://ca-pesticide-explorer.github.io/air-monitoring.html) | [PAMR](https://www.cdpr.ca.gov/environmental-monitoring/air-monitoring/) · [Notes](data/air-monitoring/README.md) |
+| Surface Water Pesticide Atlas | [Water and sediment monitoring](https://ca-pesticide-explorer.github.io/surface-water.html) | [SURF](https://www.cdpr.ca.gov/environmental-monitoring/surface-water/) · [Notes](data/surface-water/README.md) |
+| Groundwater Monitoring Atlas | [Well monitoring and detections](https://ca-pesticide-explorer.github.io/groundwater.html) | [WIDB](https://calpip.cdpr.ca.gov/wellInventoryDatabase.cfm) · [Notes](data/groundwater/README.md) |
+| Fresh Produce Pesticide Residue Explorer | [Residue monitoring results](https://ca-pesticide-explorer.github.io/produce-residues.html) | [DPR residue monitoring](https://www.cdpr.ca.gov/residue-monitoring/) · [Notes](data/produce-residues/README.md) |
+| Pesticide Enforcement & Compliance | [Inspection and enforcement activity](https://ca-pesticide-explorer.github.io/pesticide-enforcement.html) | [DPR enforcement](https://www.cdpr.ca.gov/enforcement/) · [Methods](docs/pesticide-enforcement-methods.md) |
+| Pesticide Illness Surveillance | [Reported illness trends](https://ca-pesticide-explorer.github.io/pesticide-illness.html) | [CalPIQ](https://apps.cdpr.ca.gov/calpiq/calpiq_input.cfm) · [Notes](data/pesticide-illness/README.md) |
 
-The warm-paper animated homepage links to the nine dashboards. The light editorial gallery, maps, methods and About pages use a consistent navigation. Sources, scope, reporting periods and limitations are documented on each dashboard and with its data files.
+## What the prototype demonstrates
 
-## Structure and reproduction
+- Interactive maps, county drill-down, active ingredient filters and comparable reporting periods.
+- Consistent, responsive D3 visualizations, including accessible labels and reduced-motion controls.
+- Reproducible public-data processing, source citations and explicit reporting limitations.
+- A static architecture that can be reviewed and hosted without a database or authenticated internal data connection.
 
-- `assets/css/` — shared navigation and page styles.
-- `assets/js/` — D3 interactive charts and filters.
-- `assets/preview/` — data-derived card previews.
-- `data/` — public aggregate snapshots, source metadata and associated README files.
-- `scripts/` — reproducible data preparation and validation.
+## Interpreting the data
 
-### Pesticide use and sales
+Published snapshots differ by program and are updated on different schedules. PUR currently displays the ten complete official years 2015–2024 and uses 2014 as the comparison baseline; MillPay displays 2016–2025 plus available partial 2026 data. Public 1,3-D reporting is quarterly; other monitoring and surveillance datasets have their own coverage. Refer to the reporting period and source notes on each dashboard rather than interpreting the site as real-time data.
 
-PUR displays the latest ten official complete years, 2015–2024, with 2014 archive comparison for 2015. The complete verified public archive (1990–2024) remains in the repository for reproducibility. The statewide line defaults to the 2024 annual report Table 16, separately from the county snapshots. No partial official PUR release is included. MillPay displays ten complete years 2016–2025 plus partial 2026, in a matched reporting-year control. Sales are not pesticide use. See individual data READMEs.
+Sales are not applied use. Monitoring detections do not measure the number of people exposed or establish environmental prevalence, and illness surveillance does not establish incidence. Missing, suppressed, provisional and unavailable results are kept distinct from zero. County and section-level PUR summaries may have different bases; no confidential or missing quantities are inferred.
 
-### Environmental monitoring, residue and compliance
+## Source code and reproducibility
 
-These datasets use different sampling, reporting and measurement definitions. Site/chemical result counts do not represent exposed people or statewide environmental prevalence. Published aggregate data preserve reporting limitations; missing and unavailable values are kept distinct from zeros. The data processing documentation provides direct official source links.
+| Directory | Contents |
+| --- | --- |
+| `assets/` | Shared design, D3 charts, maps, and previews |
+| `data/` | Public aggregate snapshots, provenance, and data-specific notes |
+| `scripts/` | Reproducible preparation and validation scripts |
+| `docs/` | Methods and security documentation |
 
-## Preview locally
+To run locally from the repository root:
 
-Serve the project root over HTTP, e.g. `python -m http.server 8000`, and open http://localhost:8000. Verify mobile and desktop navigation, accessibility, controls and source links before publishing changes. Keep full public source history, version snapshots and test data preparation before updating any dashboard.
+```sh
+python -m http.server 8000
+```
+
+Open http://localhost:8000. Python 3 and Node.js are required for the validation scripts:
+
+```sh
+node scripts/test-security.cjs
+```
+
+The validation suite checks the pinned D3 dependency, static content security policy, CSV formula safety, map data integrity, basemap URL handling, and shared page styling. See [security documentation](docs/security.md).
+
+## Maintenance
+
+Updates should be based only on independently verified, officially published public data. Preserve source URLs, reporting dates, source hashes, definitions, suppression and quality flags; validate changes in a separate branch and review before publication. The current prototype does not promise continuous or real-time updates.
+
+Questions, feedback, and documented corrections may be submitted through the repository's issue tracker. Do not include personal, confidential, or unpublished information.
+
