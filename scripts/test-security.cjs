@@ -56,3 +56,6 @@ if(fs.existsSync(path.join(repo,"scripts/test-pur-basemap.cjs"))) {
 
 // Keep shared editorial styles linked and accessible across every public page.
 require("./test-editorial.cjs");
+
+// Verify the public Air Monitoring weekly aggregate and published report data.
+if(fs.existsSync(path.join(repo,"scripts/test-air-report.cjs")))require("./test-air-report.cjs");

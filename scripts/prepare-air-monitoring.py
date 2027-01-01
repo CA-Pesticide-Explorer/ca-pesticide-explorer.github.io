@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'air-monitoring'
 NS = {'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 SOURCES = {
-    'pamr':'https://www.cdpr.ca.gov/wp-content/uploads/2026/09/pamr_output.csv',
+    'pamr':'https://www.cdpr.ca.gov/wp-content/uploads/2026/12/pamr_output.csv',
     'framework':'https://www.cdpr.ca.gov/wp-content/uploads/2026/03/cdpr_amn_expansion_prioritization_framework.xlsx',
     'context':'https://www.cdpr.ca.gov/environmental-monitoring/air-monitoring/',
     'dictionary':'https://www.cdpr.ca.gov/wp-content/uploads/2025/09/pamr_data_dictionary.pdf',
@@ -38,7 +38,7 @@ def main():
     chems=sorted({r['Chemical'] for r in raw},key=str.casefold)
     sites={}
     grouped=co.defaultdict(lambda:[0,0,0,0,0,None])
-    seen={}; discarded=0; maxdate={}; mindate={}; annual=co.Counter()
+    seen={}; discarded=0; maxdate={}; mindate={}; annual=co.Counter(); weekly=co.defaultdict(lambda:[0,0,0,0,0])
     for r in raw:
         year=int(r['Sample_Year']); date=dt.datetime.strptime(r['Start_Date'],'%m/%d/%Y').date()
         assert date.year==year
@@ -61,23 +61,28 @@ def main():
         seen[identity]=signature
         key=(year,date.month,site_codes.index(site),chems.index(chem),int(status=='Preliminary'),int(flag))
         g=grouped[key];g[cat]+=1
+        # Seven-day calendar bins starting Jan 1; never infer collection or scheduled sampling from missing rows.
+        week=(date-dt.date(year,1,1)).days//7+1
+        weekly[(year,week,*key[2:])][cat]+=1
         if concentration is not None:g[5]=max(g[5] or 0,concentration)
         maxdate[year]=max(maxdate.get(year,date),date)
         mindate[year]=min(mindate.get(year,date),date)
         annual[(year,r['Study_Number'],cat)]+=1
-    files=[]
+    files=[]; weeklyfiles=[]
     for year in sorted(maxdate):
         rows=[list(k[1:])+v for k,v in sorted(grouped.items()) if k[0]==year]
         name=f'monthly-{year}.json';dump(OUT/name,rows); files.append(name)
+        name=f'weekly-{year}.json';dump(OUT/name,[list(k[1:])+v for k,v in sorted(weekly.items()) if k[0]==year]);weeklyfiles.append(name)
     with zipfile.ZipFile(args.framework) as z:
         ss=[''.join(x.itertext()) for x in ET.fromstring(z.read('xl/sharedStrings.xml'))]
         feb=[{'start':r['A'],'site':r['B'],'community':r['C'],'county':r['D'],'lat':float(r['G']),'lon':float(r['H'])} for r in sheet(z,1,ss)[2:] if r.get('B','').endswith('Monitoring Site')]
         candidates=[{'geoid':r['A'],'community':r['B'],'county':r['C'],'type':r['D'],'fum':number(r.get('E')),'op':number(r.get('F')),'pc':number(r.get('G'))} for r in sheet(z,2,ss)[2:] if r.get('A','').isdigit()]
         ab617=[{'community':r['D'],'county':r['F'],'district':r['C']} for r in sheet(z,3,ss)[2:] if r.get('D') and r.get('G')]
     dump(OUT/'expansion.json',{'februarySites':feb,'candidates':candidates,'ab617':ab617})
-    meta={'sources':SOURCES,'sourceDate':'2026-09-30','coverageNote':'Through March 31, 2026 per DPR; 2026 partial.','rawRows':len(raw),'uniqueResults':len(seen),'duplicateRowsCollapsed':discarded,'sha256':{'pamr':hashfile(args.pamr),'framework':hashfile(args.framework)},'sites':[sites[s] for s in site_codes],'chemicals':chems,'years':sorted(maxdate),'files':files,'minDate':{y:d.isoformat() for y,d in mindate.items()},'maxDate':{y:d.isoformat() for y,d in maxdate.items()},'groupFields':['month','siteIndex','chemicalIndex','preliminary','flagged','nd','trace','quantifiable','void','noResult','maxQuantPpb']}
+    meta={'sources':SOURCES,'sourceDate':'2026-12-30','coverageEnd':'2026-06-30','coverageNote':'Through June 30, 2026 per DPR; 2026 partial.','rawRows':len(raw),'uniqueResults':len(seen),'duplicateRowsCollapsed':discarded,'sha256':{'pamr':hashfile(args.pamr),'framework':hashfile(args.framework)},'sites':[sites[s] for s in site_codes],'chemicals':chems,'years':sorted(maxdate),'files':files,'weeklyFiles':weeklyfiles,'weeklyFields':['week','siteIndex','chemicalIndex','preliminary','flagged','nd','trace','quantifiable','void','noResult'],'minDate':{y:d.isoformat() for y,d in mindate.items()},'maxDate':{y:d.isoformat() for y,d in maxdate.items()},'groupFields':['month','siteIndex','chemicalIndex','preliminary','flagged','nd','trace','quantifiable','void','noResult','maxQuantPpb']}
     dump(OUT/'metadata.json',meta)
     assert sum(sum(v[:5]) for v in grouped.values())==len(seen)
+    assert sum(sum(v) for v in weekly.values())==len(seen)
     print('rows',len(raw),'unique',len(seen),'collapsed',discarded,'groups',len(grouped),'sites',len(sites),'chemicals',len(chems),'candidates',len(candidates),'february sites',len(feb),'AB617',len(ab617))
     for y in sorted(maxdate):
         print(y,'AMN:',[annual[(y,'257',i)] for i in range(5)], 'all studies:',[sum(n for (yr,s,c),n in annual.items() if yr==y and c==i) for i in range(5)])
