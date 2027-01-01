@@ -28,3 +28,8 @@ select,input{border:1px solid #aeb7ae;border-radius:7px;background:white;padding
 @media(max-width:920px){.sales-change-grid{grid-template-columns:1fr}.sales-pareto-card .chart-scroll svg{min-width:930px}}
 @media(max-width:620px){.sales-change-card .chart-scroll svg{min-width:635px}}
 @media(max-width:540px){.sales-chart-note{padding:8px 15px}.sales-chart-table{margin:8px 15px 15px}}
+
+/* Vertical Pareto labels follow descending rank; milestones remain readable on the line. */
+.pareto-ingredient-label{font:500 11px system-ui,sans-serif;fill:#3e4645}
+.pareto-milestone{font:700 12px system-ui,sans-serif;fill:#5f4b84;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+@media(max-width:920px){.sales-pareto-card .chart-scroll svg{min-width:1050px}}

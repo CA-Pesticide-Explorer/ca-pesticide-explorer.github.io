@@ -5,9 +5,9 @@
 <title>California Pesticide Sales | California Pesticide Data Explorer</title>
 <meta name="description" content="Explore reported California pesticide active ingredient pounds sold from DPR MillPay data, 2016–2026 (2026 partial).">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/pesticide-sales.css?v=20270101-comparisons">
+<link rel="stylesheet" href="assets/css/pesticide-sales.css?v=20270101-pareto">
 <script defer src="assets/vendor/d3-7.9.0.min.js"></script><script defer src="assets/js/security.js"></script>
-<script defer src="assets/js/sales-comparisons.js?v=20270101"></script>
+<script defer src="assets/js/sales-comparisons.js?v=20270101-pareto"></script>
 <script defer src="assets/js/pesticide-sales.js?v=20270101-comparisons"></script>
 <link rel="stylesheet" href="assets/css/navigation.css?v=20270101-hover">
 <link rel="stylesheet" href="assets/css/theme.css?v=20261228-unified-motion">
@@ -27,7 +27,7 @@
 <section class="chart-card ingredient-card" aria-labelledby="ingredientHeading"><div class="cardhead"><div><p class="eyebrow">03 / INGREDIENT DETAIL</p><h2 id="ingredientHeading" data-dashboard-section>Follow an ingredient</h2><p>Compare one ingredient across years, including reported negative values and missing observations.</p></div></div><div class="ingredient-controls"><label for="search">Find an active ingredient</label><input id="search" type="search" placeholder="e.g. sulfur, glyphosate" autocomplete="off" disabled><label for="ingredient" class="sr-only">Select active ingredient</label><select id="ingredient" aria-label="Select active ingredient" disabled></select><p id="matchCount" class="fine" aria-live="polite"></p></div><div class="ingredient-stat"><strong id="ingredientName">—</strong><div><span id="ingredientValue">—</span><small id="ingredientYear"></small></div></div><div class="chart-scroll" tabindex="0" aria-label="Scrollable chart"><svg id="ingredientChart" viewBox="0 0 620 270" role="group" aria-label="Annual pounds sold for selected active ingredient"></svg></div><p class="readout" id="ingredientReadout" aria-live="polite">Select or focus a bar for an exact amount.</p><p class="fine missing-note">Blank years are unavailable in this snapshot, not zero. 2026 is partial.</p></section>
 </div>
 <section class="chart-card sales-pareto-card" id="sales-pareto" aria-labelledby="paretoHeading" data-dashboard-section><div class="cardhead"><div><p class="eyebrow">04 / SALES CONCENTRATION</p><h2 id="paretoHeading">Top 20 ingredients</h2><p id="paretoSummary">Ranked by amount sold in the latest complete calendar year.</p></div><div class="key"><span><i class="sales-key-pounds"></i> Reported pounds</span><span><i class="sales-key-cumulative"></i> Cumulative share</span></div></div>
-<div class="chart-scroll" tabindex="0" aria-label="Scrollable Pareto chart"><svg id="paretoChart" viewBox="0 0 1100 705" role="group" aria-label="Top 20 active ingredients by reported pounds and cumulative share of all positive reported pounds"></svg></div><p class="readout" id="paretoReadout" aria-live="polite">Hover or focus any mark for exact values.</p>
+<div class="chart-scroll" tabindex="0" aria-label="Scrollable Pareto chart"><svg id="paretoChart" viewBox="0 0 1100 615" role="group" aria-label="Top 20 active ingredients by reported pounds and cumulative share of all positive reported pounds"></svg></div><p class="readout" id="paretoReadout" aria-live="polite">Hover or focus any mark for exact values.</p>
 <p class="fine sales-chart-note">Pareto shares use the sum of positive reported amounts across all ingredients. Negative adjustments remain in the statewide totals but are excluded from this positive-volume distribution. The top 20 may account for less than 100%.</p>
 <details class="sales-chart-table"><summary>View exact Pareto values</summary><div class="table-scroll"><table><thead><tr><th scope="col">Ingredient</th><th scope="col">Pounds sold</th><th scope="col">Share</th><th scope="col">Cumulative share</th></tr></thead><tbody id="paretoTable"></tbody></table></div></details></section>
 <div class="analysis-grid sales-change-grid">
