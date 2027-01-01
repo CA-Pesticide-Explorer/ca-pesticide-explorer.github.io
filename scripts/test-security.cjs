@@ -59,3 +59,4 @@ require("./test-editorial.cjs");
 
 // Verify the public Air Monitoring weekly aggregate and published report data.
 if(fs.existsSync(path.join(repo,"scripts/test-air-report.cjs")))require("./test-air-report.cjs");
+if(fs.existsSync(path.join(repo,"scripts/test-pur-categories.cjs")))require("./test-pur-categories.cjs");

@@ -75,3 +75,19 @@ body[data-theme] .site-nav a:focus-visible {
     outline: 1px solid Highlight; color: LinkText;
   }
 }
+
+/* Compact dashboard navigation: inline section links remain under the title;
+   the main menu reveals equivalent jump links only on demand. */
+body[data-theme] .site-nav .dashboard-menu-trigger{font:650 14px/1 system-ui,sans-serif;min-width:24px;min-height:28px;padding:0 5px;margin:0 1px 0 -4px;border:0;border-radius:5px;background:transparent;color:#435057;cursor:pointer}
+body[data-theme] .site-nav .dashboard-menu-trigger:hover,body[data-theme] .site-nav .dashboard-menu-trigger[aria-expanded="true"]{background:#e7e2da;color:#293f45}
+body[data-theme] .site-nav .dashboard-menu-trigger:focus-visible{outline:2px solid #176d69;outline-offset:2px}
+body[data-theme] .dashboard-hover-nav{position:absolute;top:100%;left:0;right:0;z-index:92;border-block:1px solid #d8cdbd;background:#fcf8f2;box-shadow:0 7px 14px #3c342515}
+body[data-theme] .dashboard-hover-nav[hidden]{display:none!important}
+.dashboard-hover-inner{width:min(calc(100% - 44px),1280px);margin:auto;display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px 0}
+.dashboard-hover-label{font:750 12px/1.4 system-ui,sans-serif;color:#53615f;margin-right:10px}
+.dashboard-hover-inner a,.dashboard-section-nav a{font:650 13px/1.4 system-ui,sans-serif;color:#315c58;text-decoration:none;padding:8px 11px;border:1px solid transparent;border-radius:5px;white-space:nowrap}
+.dashboard-hover-inner a:hover,.dashboard-hover-inner a:focus-visible,.dashboard-section-nav a:hover,.dashboard-section-nav a:focus-visible{background:#e9eee6;border-color:#c1d3c9;outline-offset:2px}
+.dashboard-section-nav{display:flex;gap:6px;align-items:center;overflow:auto;padding:10px 0;margin:0 0 14px;border-bottom:1px solid var(--line);max-width:100%}
+.dashboard-section-nav a{color:var(--page-accent,#176d69)}
+#pur-overview,#pur-map,#pur-counties,#pur-statewide,#pur-categories,#pur-data{scroll-margin-top:calc(var(--dashboard-header-height,74px) + 14px)}
+@media(max-width:650px){.dashboard-hover-inner{width:calc(100% - 24px);gap:3px}.dashboard-hover-inner a{padding:7px 8px}.dashboard-section-nav{gap:2px}.dashboard-section-nav a{padding:7px 9px}#pur-overview,#pur-map,#pur-counties,#pur-statewide,#pur-categories,#pur-data{scroll-margin-top:12px}}

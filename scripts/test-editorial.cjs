@@ -21,7 +21,7 @@ for(const [file,accent] of Object.entries(expected)){
  assert(html.includes('data-theme="'+accent+'"'),file);
  const styles=[...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/gi)].map(m=>m[1]);
  assert(styles.includes("assets/css/theme.css?v=20261228-unified-motion"),file);
- assert(styles.includes("assets/css/navigation.css?v=20261228-dividers"),file);
+ assert(styles.includes("assets/css/navigation.css?v=20270101-sections"),file);
  assert(styles.at(-1)===(file==="index.html"?"assets/css/home.css?v=20261228-unified-motion":"assets/css/theme.css?v=20261228-unified-motion"),file+" stylesheet order");
  for(const s of styles)assert(fs.existsSync(path.join(root,s.split("?")[0])),file+" missing "+s);
  assert(/<h1>[^]*?<em>[^]*?<\/em>[^]*?<\/h1>/.test(html),file+" emphasis");
