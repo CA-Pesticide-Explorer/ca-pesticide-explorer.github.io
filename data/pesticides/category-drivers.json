@@ -1,0 +1,1056 @@
+{
+  "edition": 2024,
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "source": "https://files.cdpr.ca.gov/pub/outgoing/pur/data/2024_pur_report_textfiles.zip",
+  "archiveSha256": "bd8731372db1959490239aaaf79df88cf455a34d73e76159148ccd9ce46d5694",
+  "sourceMembers": {
+    "2024_pur_report_textfiles/Pesticide_category_lists/biopesticides_pounds_applied.txt": "c5380fabac623d4e8a3b30b328ddc0baa16741919f6ea76849196b86d539491a",
+    "2024_pur_report_textfiles/Pesticide_category_lists/biopesticides_acres_treated.txt": "924adc5e68710580e959633ad8858356417e620888bae400119488f81a54452d",
+    "2024_pur_report_textfiles/Pesticide_category_lists/oils_pounds_applied.txt": "57d4695aaf62962120a89ed6436d7ed680eb702ed7a9f1c96fd1242c8e40c58a",
+    "2024_pur_report_textfiles/Pesticide_category_lists/oils_acres_treated.txt": "f51de44e91fc704ecc79d1fc68a40551b49265dc4940ad9dcea85602cb01bd83",
+    "2024_pur_report_textfiles/Pesticide_category_lists/carcinogens_pounds_applied.txt": "3a8e35ea4219f2849bdf6ad441a11c747ca98e1aaec9bfbeb7e6272b8f3b2e05",
+    "2024_pur_report_textfiles/Pesticide_category_lists/carcinogens_acres_treated.txt": "321b72e8e8b749081836d0cfc6b3fc2385a343e5e2c795cc60d4b7225641513f",
+    "2024_pur_report_textfiles/Pesticide_category_lists/cholinesterase_inhibitors_pounds_applied.txt": "841a9fb4ae2daf11a7606e6d4e11a694f35028846d0005e1f37c0e7f4d33f435",
+    "2024_pur_report_textfiles/Pesticide_category_lists/cholinesterase_inhibitors_acres_treated.txt": "4417cbcb54c74d133fbcefd35e354ba1f46d48e1da4d09cafefdf825f73e9ef8",
+    "2024_pur_report_textfiles/Pesticide_category_lists/fumigants_pounds_applied.txt": "69939738d5e4f460b8be72d1cd65b52ea97049af8262a7a3986137c61487e4f0",
+    "2024_pur_report_textfiles/Pesticide_category_lists/fumigants_acres_treated.txt": "fef4ae4d9ee0569661220885693197ded55b56c12b14dad1a61427e673497d6b",
+    "2024_pur_report_textfiles/Pesticide_category_lists/groundwater_contaminants_pounds_applied.txt": "9579a653d88e47e437a6742e307eda8d10385f1ab782cdfb3df7e3c37d3350ff",
+    "2024_pur_report_textfiles/Pesticide_category_lists/groundwater_contaminants_acres_treated.txt": "ff5077261244087123021248709712afec9c78188c50233166abe14b11cc0b8c",
+    "2024_pur_report_textfiles/Pesticide_category_lists/reproductive_toxins_pounds_applied.txt": "c32dc1720377b016b6efafa06324694fa9c1ff6e5939a0a9a6732748cb162123",
+    "2024_pur_report_textfiles/Pesticide_category_lists/reproductive_toxins_acres_treated.txt": "488ba3e18ed981109bd4aca381b39f14b307b106f6b42ee6225bd3123917f3fd",
+    "2024_pur_report_textfiles/Pesticide_category_lists/toxic_air_contaminants_pounds_applied.txt": "842a00470ba3650b057f6c5a7b23f7daa101d011682b853d4efe9a509bf27928",
+    "2024_pur_report_textfiles/Pesticide_category_lists/toxic_air_contaminants_acres_treated.txt": "aa48e0280b4043e840f9c4cb334a05d67c05294b0f04232aad762cac2dbe974e"
+  },
+  "ingredientCount": {
+    "biopesticides": 227,
+    "oils": 10,
+    "carcinogens": 78,
+    "cholinesterase_inhibitors": 66,
+    "fumigants": 20,
+    "groundwater_contaminants": 9,
+    "reproductive_toxins": 63,
+    "toxic_air_contaminants": 68
+  },
+  "reconciliation": {
+    "biopesticides": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "6935219.384043998",
+          "listedRowSum": "6935219.3840439981",
+          "difference": "-1E-10",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "7691499.312565458",
+          "listedRowSum": "7691499.3125654579",
+          "difference": "1E-10",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "8080312.614646781",
+          "listedRowSum": "8080312.6146467814",
+          "difference": "-4E-10",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "8337786.457468964",
+          "listedRowSum": "8337786.4574689645",
+          "difference": "-5E-10",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "8539949.106683465",
+          "listedRowSum": "8539949.1066834648",
+          "difference": "2E-10",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "8687326.39920311",
+          "listedRowSum": "8687326.3992031102",
+          "difference": "-2E-10",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "7732030.295713198",
+          "listedRowSum": "7732030.2957131980",
+          "difference": "0E-10",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "8605629.048605848",
+          "listedRowSum": "8605629.0486058479",
+          "difference": "1E-10",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "8944383.747612247",
+          "listedRowSum": "8944383.7476122481",
+          "difference": "-1.1E-9",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "9435206.261458278",
+          "listedRowSum": "9435206.2614582779",
+          "difference": "1E-10",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "6518286.625083563",
+          "listedRowSum": "6695141.8355886133480449",
+          "difference": "-176855.2105050503480449",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "7029168.337140037",
+          "listedRowSum": "7225261.11541345267410688",
+          "difference": "-196092.77827341567410688",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "7464468.684044077",
+          "listedRowSum": "7718997.37010468335679494",
+          "difference": "-254528.68606060635679494",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "7560241.9523094585",
+          "listedRowSum": "7837518.60057851232932062",
+          "difference": "-277276.64826905382932062",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "8580457.953429064",
+          "listedRowSum": "8883133.8862757116150952",
+          "difference": "-302675.9328466476150952",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "8075161.079320477",
+          "listedRowSum": "8361600.08886455456725540",
+          "difference": "-286439.00954407756725540",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "7870221.122272268",
+          "listedRowSum": "8139302.25053902646196533",
+          "difference": "-269081.12826675846196533",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "7888993.755443296",
+          "listedRowSum": "8152712.90840243348453265",
+          "difference": "-263719.15295913748453265",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "8597094.94323921",
+          "listedRowSum": "8933010.564199035877673176",
+          "difference": "-335915.620959825877673176",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "9092847.133726126",
+          "listedRowSum": "9575722.589413222842927",
+          "difference": "-482875.455687096842927",
+          "missing": 0
+        }
+      }
+    },
+    "oils": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "41722027.54460562",
+          "listedRowSum": "41722027.544605620",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "38577107.90274481",
+          "listedRowSum": "38577107.902744810",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "37475448.53555254",
+          "listedRowSum": "37475448.5355525376",
+          "difference": "2.4E-9",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "40196084.273747884",
+          "listedRowSum": "40196084.273747883",
+          "difference": "1E-9",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "40641833.89581343",
+          "listedRowSum": "40641833.8958134264",
+          "difference": "3.6E-9",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "44410058.02115476",
+          "listedRowSum": "44410058.0211547608",
+          "difference": "-8E-10",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "37854845.10656426",
+          "listedRowSum": "37854845.106564261",
+          "difference": "-1E-9",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "34854564.03906937",
+          "listedRowSum": "34854564.039069367",
+          "difference": "3E-9",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "28330541.641974665",
+          "listedRowSum": "28330541.641974665",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "30650689.458683275",
+          "listedRowSum": "30650689.458683275",
+          "difference": "0E-9",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "4904035.9626969695",
+          "listedRowSum": "4941717.08269697032",
+          "difference": "-37681.12000000082",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "5301800.425165978",
+          "listedRowSum": "5350763.625165977594",
+          "difference": "-48963.199999999594",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "5451563.468498623",
+          "listedRowSum": "5483949.998498623226",
+          "difference": "-32386.530000000226",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "5637357.168893481",
+          "listedRowSum": "5659722.128893480852",
+          "difference": "-22364.959999999852",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "5854677.031689853",
+          "listedRowSum": "5880020.371689852874",
+          "difference": "-25343.339999999874",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "5788852.502860422",
+          "listedRowSum": "5820733.5628604221516",
+          "difference": "-31881.0600000001516",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "5134123.805480946",
+          "listedRowSum": "5155874.795480945614",
+          "difference": "-21750.989999999614",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "4845167.754120982",
+          "listedRowSum": "4860427.51412098215978",
+          "difference": "-15259.76000000015978",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "4979086.791824151",
+          "listedRowSum": "5051997.3843494035988",
+          "difference": "-72910.5925252525988",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "4842511.93768641",
+          "listedRowSum": "4980128.075078512955935",
+          "difference": "-137616.137392102955935",
+          "missing": 0
+        }
+      }
+    },
+    "carcinogens": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "46477535.31784176",
+          "listedRowSum": "46477535.317841761",
+          "difference": "-1E-9",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "44033423.45829844",
+          "listedRowSum": "44033423.458298436",
+          "difference": "4E-9",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "41788139.70551317",
+          "listedRowSum": "41788139.705513170",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "41674725.955706015",
+          "listedRowSum": "41674725.955706013",
+          "difference": "2E-9",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "39626720.261196665",
+          "listedRowSum": "39626720.261196669",
+          "difference": "-4E-9",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "42161796.56263617",
+          "listedRowSum": "42161796.562636164",
+          "difference": "6E-9",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "37240112.93997296",
+          "listedRowSum": "37240112.939972960",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "34383130.17315064",
+          "listedRowSum": "34383130.173150647",
+          "difference": "-7E-9",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "32505935.84992091",
+          "listedRowSum": "32505935.849920909",
+          "difference": "1E-9",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "33368240.71688657",
+          "listedRowSum": "33368240.716886567",
+          "difference": "3E-9",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "9278909.9697865",
+          "listedRowSum": "9287736.834442148318915",
+          "difference": "-8826.864655648318915",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "9456047.353991965",
+          "listedRowSum": "9477376.3771186866700524",
+          "difference": "-21329.0231267216700524",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "9431646.513153352",
+          "listedRowSum": "9510850.373153351798945",
+          "difference": "-79203.859999999798945",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "8804079.020178374",
+          "listedRowSum": "8947196.955178374659128",
+          "difference": "-143117.935000000659128",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "8849473.828460744",
+          "listedRowSum": "9006886.727418503243943728",
+          "difference": "-157412.898957759243943728",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "8563830.601833792",
+          "listedRowSum": "8662423.441223140222015",
+          "difference": "-98592.839389348222015",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "7054109.436044996",
+          "listedRowSum": "7155387.15291827367353690",
+          "difference": "-101277.71687327767353690",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "6679188.176857897",
+          "listedRowSum": "6757315.32525091870175",
+          "difference": "-78127.14839302170175",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "7015067.341203398",
+          "listedRowSum": "7131954.30613452657738812",
+          "difference": "-116886.96493112857738812",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "7315607.218485078",
+          "listedRowSum": "7502669.56982575771582718",
+          "difference": "-187062.35134067971582718",
+          "missing": 0
+        }
+      }
+    },
+    "cholinesterase_inhibitors": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "4465236.82861439",
+          "listedRowSum": "4465236.828614390",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "4465462.956466736",
+          "listedRowSum": "4465462.956466736",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "4315575.86439719",
+          "listedRowSum": "4315575.864397190",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "3939459.947773033",
+          "listedRowSum": "3939459.947773033",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "3277598.702030014",
+          "listedRowSum": "3277598.702030014",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "3027011.27808784",
+          "listedRowSum": "3027011.278087840",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "2484165.085247147",
+          "listedRowSum": "2484165.085247147",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "2446040.394215282",
+          "listedRowSum": "2446040.394215282",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "2698307.853846927",
+          "listedRowSum": "2698307.853846927",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "2563039.838274768",
+          "listedRowSum": "2563039.838274768",
+          "difference": "0E-9",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "3577118.950030992",
+          "listedRowSum": "3580049.1046866391732",
+          "difference": "-2930.1546556471732",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "3343898.9973041783",
+          "listedRowSum": "3346707.8696641414006042",
+          "difference": "-2808.8723599631006042",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "3402159.321349174",
+          "listedRowSum": "3402483.3213491735504029",
+          "difference": "-323.9999999995504029",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "3042118.7936007804",
+          "listedRowSum": "3043349.593600780546428",
+          "difference": "-1230.800000000146428",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "2644147.0007988983",
+          "listedRowSum": "2645956.00079889804852",
+          "difference": "-1808.99999999974852",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "2477380.5063822316",
+          "listedRowSum": "2478114.790771579418715",
+          "difference": "-734.284389347818715",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "2052974.8028044077",
+          "listedRowSum": "2054353.18898438931319150",
+          "difference": "-1378.38617998161319150",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "2030457.6783094583",
+          "listedRowSum": "2032223.84336914603761216",
+          "difference": "-1766.16505968773761216",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "2077649.9421751606",
+          "listedRowSum": "2078916.98613292008103",
+          "difference": "-1267.04395775948103",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "2189200.562871901",
+          "listedRowSum": "2190462.04221074381660910",
+          "difference": "-1261.47933884281660910",
+          "missing": 0
+        }
+      }
+    },
+    "fumigants": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "44659949.9319987",
+          "listedRowSum": "44659949.9319987",
+          "difference": "0E-7",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "42263653.30546183",
+          "listedRowSum": "42263653.30546183",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "39324473.66188708",
+          "listedRowSum": "39324473.66188708",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "37765765.9755832",
+          "listedRowSum": "37765765.97558320",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "35710587.44911162",
+          "listedRowSum": "35710587.44911162",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "38820400.17992182",
+          "listedRowSum": "38820400.17992182",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "37129588.4846356",
+          "listedRowSum": "37129588.4846356",
+          "difference": "0E-7",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "35618842.5207888",
+          "listedRowSum": "35618842.5207888",
+          "difference": "0E-7",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "32367505.42384008",
+          "listedRowSum": "32367505.42384008",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "32947303.12522623",
+          "listedRowSum": "32947303.12522623",
+          "difference": "0E-8",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "348512.707778696",
+          "listedRowSum": "378248.357916437109016",
+          "difference": "-29735.650137741109016",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "306674.5516092746",
+          "listedRowSum": "335849.2338039485712992",
+          "difference": "-29174.6821946739712992",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "237271.11397153352",
+          "listedRowSum": "262300.260739210282101",
+          "difference": "-25029.146767676762101",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "232100.04502157943",
+          "listedRowSum": "253061.9450215794272889",
+          "difference": "-20961.8999999999972889",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "655738.399432966",
+          "listedRowSum": "678257.249432966054495",
+          "difference": "-22518.850000000054495",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "214408.0474977043",
+          "listedRowSum": "237491.1874977043102184",
+          "difference": "-23083.1400000000102184",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "196047.73850321397",
+          "listedRowSum": "219397.61850321395835593",
+          "difference": "-23349.87999999998835593",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "197757.27384067953",
+          "listedRowSum": "221780.69384067952563",
+          "difference": "-24023.41999999999563",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "168696.2831882461",
+          "listedRowSum": "192838.94318824609798",
+          "difference": "-24142.65999999999798",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "162087.40223163454",
+          "listedRowSum": "186016.752231634525131",
+          "difference": "-23929.349999999985131",
+          "missing": 0
+        }
+      }
+    },
+    "groundwater_contaminants": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "586253.55624431",
+          "listedRowSum": "586253.55624431",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "486319.50564105",
+          "listedRowSum": "486319.50564105",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "366448.64778461",
+          "listedRowSum": "366448.64778461",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "372039.5899929",
+          "listedRowSum": "372039.5899929",
+          "difference": "0E-7",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "330192.39777545",
+          "listedRowSum": "330192.39777545",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "286398.37828798",
+          "listedRowSum": "286398.37828798",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "311320.38435457",
+          "listedRowSum": "311320.38435457",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "196634.04988188",
+          "listedRowSum": "196634.04988188",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "131004.9434211",
+          "listedRowSum": "131004.94342110",
+          "difference": "0E-8",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "131279.6191365",
+          "listedRowSum": "131279.6191365",
+          "difference": "0E-7",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "437858.4032231405",
+          "listedRowSum": "457744.7032231405",
+          "difference": "-19886.3000000000",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "478769.43127640034",
+          "listedRowSum": "502456.491276400382",
+          "difference": "-23687.060000000042",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "530000.4186593205",
+          "listedRowSum": "553619.078659320497",
+          "difference": "-23618.659999999997",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "470618.7839210285",
+          "listedRowSum": "488778.693921028465",
+          "difference": "-18159.909999999965",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "441504.99328741967",
+          "listedRowSum": "460876.6432874196627",
+          "difference": "-19371.6499999999927",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "325294.22440312215",
+          "listedRowSum": "342997.37440312214",
+          "difference": "-17703.14999999999",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "227235.68505050504",
+          "listedRowSum": "240724.94505050505",
+          "difference": "-13489.26000000001",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "249927.361271809",
+          "listedRowSum": "263457.478847566582",
+          "difference": "-13530.117575757582",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "187511.6213269054",
+          "listedRowSum": "199799.091326905415",
+          "difference": "-12287.470000000015",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "259887.94739669422",
+          "listedRowSum": "269107.2973966942",
+          "difference": "-9219.34999999998",
+          "missing": 0
+        }
+      }
+    },
+    "reproductive_toxins": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "8960904.426797768",
+          "listedRowSum": "8960904.426797769",
+          "difference": "-1E-9",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "8524881.09598204",
+          "listedRowSum": "8524881.095982039",
+          "difference": "1E-9",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "7474341.353867367",
+          "listedRowSum": "7474341.353867367",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "7558120.780893044",
+          "listedRowSum": "7558120.780893044",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "7436864.436335439",
+          "listedRowSum": "7436864.436335439",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "7455975.234384723",
+          "listedRowSum": "7455975.234384723",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "6442681.76590871",
+          "listedRowSum": "6442681.765908710",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "6423168.988469157",
+          "listedRowSum": "6423168.988469157",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "5601368.66073862",
+          "listedRowSum": "5601368.660738620",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "5594913.451536857",
+          "listedRowSum": "5594913.451536857",
+          "difference": "0E-9",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "4854100.521384298",
+          "listedRowSum": "4853787.3213842976177248",
+          "difference": "313.2000000003822752",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "4891776.560230028",
+          "listedRowSum": "4891744.445230027741831385",
+          "difference": "32.115000000258168615",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "5035288.831557851",
+          "listedRowSum": "5035372.06155785120219",
+          "difference": "-83.23000000020219",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "4639431.524608815",
+          "listedRowSum": "4639409.6696088151557093",
+          "difference": "21.8549999998442907",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "4571584.095027318",
+          "listedRowSum": "4571496.1500273185172901898",
+          "difference": "87.9449999994827098102",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "3883938.6877697427",
+          "listedRowSum": "3884098.872769743132215877",
+          "difference": "-160.185000000432215877",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "3585253.321772727",
+          "listedRowSum": "3585240.82177272721552975",
+          "difference": "12.49999999978447025",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "3282171.4929843894",
+          "listedRowSum": "3282063.99298438933831108",
+          "difference": "107.50000000006168892",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "3288601.12817034",
+          "listedRowSum": "3288601.12817033974848",
+          "difference": "2.5152E-10",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "3369517.8881315426",
+          "listedRowSum": "3369498.54882943101077528",
+          "difference": "19.33930211158922472",
+          "missing": 0
+        }
+      }
+    },
+    "toxic_air_contaminants": {
+      "pounds": {
+        "2015": {
+          "officialTotal": "49129814.49969193",
+          "listedRowSum": "49129814.499691930",
+          "difference": "0E-9",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "46877677.67048075",
+          "listedRowSum": "46877677.670480751",
+          "difference": "-1E-9",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "43470783.01457675",
+          "listedRowSum": "43470783.014576747",
+          "difference": "3E-9",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "41421279.971062414",
+          "listedRowSum": "41421279.971062411",
+          "difference": "3E-9",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "38923950.4458021",
+          "listedRowSum": "38923950.445802097",
+          "difference": "3E-9",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "41579208.25829146",
+          "listedRowSum": "41579208.258291461",
+          "difference": "-1E-9",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "39271828.99621068",
+          "listedRowSum": "39271828.996210677",
+          "difference": "3E-9",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "38083826.54529833",
+          "listedRowSum": "38083826.545298334",
+          "difference": "-4E-9",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "34484343.07866059",
+          "listedRowSum": "34484343.078660596",
+          "difference": "-6E-9",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "34690124.972507514",
+          "listedRowSum": "34690124.972507516",
+          "difference": "-2E-9",
+          "missing": 0
+        }
+      },
+      "acres": {
+        "2015": {
+          "officialTotal": "3332140.5652752523",
+          "listedRowSum": "3468463.4354129936141753",
+          "difference": "-136322.8701377413141753",
+          "missing": 0
+        },
+        "2016": {
+          "officialTotal": "3110043.168393021",
+          "listedRowSum": "3254153.5127467860754592",
+          "difference": "-144110.3443537650754592",
+          "missing": 0
+        },
+        "2017": {
+          "officialTotal": "2970354.4117865013",
+          "listedRowSum": "3104237.131648760400581",
+          "difference": "-133882.719862259100581",
+          "missing": 0
+        },
+        "2018": {
+          "officialTotal": "2567601.9981873278",
+          "listedRowSum": "2687416.3492112029564391",
+          "difference": "-119814.3510238751564391",
+          "missing": 0
+        },
+        "2019": {
+          "officialTotal": "2182870.9175619837",
+          "listedRowSum": "2300212.045275482137501928",
+          "difference": "-117341.127713498437501928",
+          "missing": 0
+        },
+        "2020": {
+          "officialTotal": "2181839.5050704777",
+          "listedRowSum": "2323716.3776095040535454",
+          "difference": "-141876.8725390263535454",
+          "missing": 0
+        },
+        "2021": {
+          "officialTotal": "1838103.2430174472",
+          "listedRowSum": "1958319.73176629935511525",
+          "difference": "-120216.48874885215511525",
+          "missing": 0
+        },
+        "2022": {
+          "officialTotal": "1933118.7778039486",
+          "listedRowSum": "2046490.31996189171081",
+          "difference": "-113371.54215794311081",
+          "missing": 0
+        },
+        "2023": {
+          "officialTotal": "1684999.43593618",
+          "listedRowSum": "1825355.30650091825336",
+          "difference": "-140355.87056473825336",
+          "missing": 0
+        },
+        "2024": {
+          "officialTotal": "1737549.6843884299",
+          "listedRowSum": "1915050.20508631772860503",
+          "difference": "-177500.52069788782860503",
+          "missing": 0
+        }
+      }
+    }
+  },
+  "notes": "Pounds reconcile within 0.01 units where all listed rows are numeric. Ingredient-specific cumulative acres are not additive across a category and can count the same applications more than once. Differences between published Total and sum of listed acres are retained without adjustment; no causal attribution. Published zeros are explicit; blanks/N/A remain null."
+}

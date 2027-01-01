@@ -14,3 +14,17 @@ select,input{border:1px solid #aeb7ae;border-radius:7px;background:white;padding
 
 /* Matched data-edition selector shared with the PUR atlas. */
 .edition{min-width:174px}.edition #year{font:600 44px/.95 Georgia,serif;color:var(--ink);border:1px solid #bdc5bb;background:#fcfaf5;padding:8px 28px 8px 8px;cursor:pointer;max-width:185px}.edition #year option{font:14px system-ui,sans-serif}@media(max-width:800px){.edition #year{max-width:170px;font-size:36px}}@media(max-width:540px){.intro .edition{display:flex;gap:12px;align-items:center;border-left:0;border-top:1px solid var(--line);margin-top:15px;padding:9px 0 0;justify-content:space-between;flex-wrap:wrap;min-width:0}.intro .edition #year{font:600 29px Georgia,serif;width:auto;max-width:195px;padding:6px 12px}.intro .edition span:last-child{font-size:11px}}
+
+/* Public ten-year comparisons and latest-complete-year sales concentration. */
+.sales-pareto-card{margin-top:20px}
+.sales-change-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.sales-key-pounds{background:#bfa77b}
+.sales-key-cumulative{background:#6b5891;border-radius:50%!important}
+.sales-percent-axis text,.sales-percent-title{fill:#6b5891;font-weight:650}
+.sales-percent-axis .domain,.sales-percent-axis line{stroke:#6b5891}
+.sales-chart-note{padding:8px 24px;margin:0}
+.sales-chart-table{margin:8px 24px 18px;font-size:13px}
+.sales-chart-table td:first-child,.sales-chart-table th:first-child{white-space:normal;min-width:130px}
+@media(max-width:920px){.sales-change-grid{grid-template-columns:1fr}.sales-pareto-card .chart-scroll svg{min-width:930px}}
+@media(max-width:620px){.sales-change-card .chart-scroll svg{min-width:635px}}
+@media(max-width:540px){.sales-chart-note{padding:8px 15px}.sales-chart-table{margin:8px 15px 15px}}

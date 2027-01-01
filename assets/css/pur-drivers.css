@@ -1,0 +1,21 @@
+.category-drivers{margin:26px 0 14px;padding:20px 0 0;border-top:1px solid var(--line)}
+.driver-head{display:flex;gap:18px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.driver-head h3{font:600 clamp(23px,3vw,29px)/1.2 Georgia,serif;margin:5px 0 8px}
+.driver-head .fine{margin:0;padding:0!important;max-width:63ch}
+.driver-head label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted);min-width:180px;max-width:min(100%,350px)}
+.driver-head select{padding:9px 8px;border:1px solid var(--line);border-radius:6px;background:#fffdf9;color:var(--ink);font:inherit;max-width:100%}
+.driver-grid{margin-bottom:9px}
+.driver-grid .category-chart-panel{display:flex;flex-direction:column}
+.driver-grid .category-readout{margin-top:auto}
+.driver-grid .category-scroll svg{min-width:500px}
+.driver-details{margin:14px 0 12px}
+.driver-details summary{cursor:pointer;font-weight:650;color:var(--page-accent,#176d69)}
+.driver-details .category-table-wrap{margin:10px 0}
+#driverTable{width:100%;border-collapse:collapse;min-width:560px;font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#driverTable caption{text-align:left;font:600 19px Georgia,serif;background:#edf0e9;padding:14px}
+#driverTable th,#driverTable td{padding:9px 12px;text-align:right;border-bottom:1px solid #e1e3dc}
+#driverTable th:first-child{text-align:left}
+#driverTable thead th{background:#edf0e9;font-size:12px}
+#driverTable tbody tr:nth-child(even){background:#f3f3ee}
+.driver-positive{color:#17645f}.driver-negative{color:#804d35}
+@media(max-width:540px){.driver-head label{width:100%;max-width:none}.driver-grid .category-chart-panel{padding:10px 8px}}

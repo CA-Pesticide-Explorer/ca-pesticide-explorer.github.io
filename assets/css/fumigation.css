@@ -4,3 +4,14 @@
 @media(max-width:540px){.fumigation .intro .edition{display:flex;min-width:0}.fumigation .edition strong{font-size:25px}.fumigation .controls{padding:12px}.fumigation .control-grid{gap:8px}.fumigation .cardhead{display:block}.fumigation .years-key{justify-content:start;margin-top:10px}.fumigation .year-totals{margin:0 12px}.fumigation .year-totals div{padding:9px 5px}.fumigation .year-totals strong{font-size:17px}.fumigation .geo-grid{padding:8px 12px 14px}.fumigation .bar-label{font-size:15px}.fumigation .downloads{width:100%}.fumigation .download{white-space:normal}}
 
 @media(max-width:540px){.fumigation .metrics strong{font-size:clamp(18px,5vw,23px)}.fumigation .year-totals strong{overflow-wrap:anywhere}.fumigation .control-top .quiet{white-space:nowrap}}
+
+/* Distinct seasonality series, with non-color cues and keyboard focus. */
+.fumigation .years-key{max-width:355px;gap:8px 14px}
+.fumigation .years-key .trend-key-current{height:12px;width:12px;background:#8c4e35;border-radius:2px}
+.fumigation .years-key .trend-key-previous{width:19px;height:0;border-top:3px dashed #45697a}
+.fumigation .years-key .trend-key-maximum{background:#564c64;width:9px;height:9px;transform:rotate(45deg);margin:0 3px}
+.fumigation .trend-bar{cursor:pointer;stroke:#fff;stroke-width:1}
+.fumigation .trend-bar:focus{stroke:#172a31;stroke-width:3;outline:none}
+.fumigation .trend-maximum:focus,.fumigation .trend-prior:focus{outline:none}
+.fumigation .trend-coverage{margin:0 18px 12px;line-height:1.5}
+.fumigation [id^="fumigation-"]{scroll-margin-top:95px}

@@ -65,3 +65,10 @@ missing/duplicate totals or discrepancy with the edition's comparison
 tables. Review any changed source schema before publishing. Selectors
 automatically use the validated edition's ten years. Do not deploy partial
 county or category releases as comparable full annual statistics.
+
+## Public annual-report comparisons
+The eight pesticide categories and their ingredient-level trends use one retrospective annual-report text-file edition for both pounds and cumulative acres. Ingredient pounds reconcile to published category totals; ingredient acreage is not necessarily additive and is not used to reconstruct category acres. The sector analysis uses the official general-use categories (Table 16), and validates the last two annual totals against the underlying county table. The 2023 2024-report PDF discrepancy is documented in the sector metadata. These are reported use quantities, not estimates of exposure, hazard or health risk.
+
+Rebuild the annual report analyses from the verified official text ZIP with `python scripts/prepare-pur-categories.py official.zip --edition YYYY`, `python scripts/prepare-pur-drivers.py official.zip --edition YYYY` and `python scripts/prepare-pur-sectors.py official.zip --edition YYYY`. Compare the release metadata and all data validations before replacing published aggregates.
+
+The crop explorer uses nine comparable annual text-report editions (2016–2024); names are matched exactly after trimming and case normalization. Reported pounds and ingredient-level acreage follow indexed-by-site-and-chemical data. Overall crop/site acreage uses the independently published top-100 commodity acreage table, rather than summing overlapping ingredient acreage; sites absent from that list remain unavailable. Source ZIPs, source members, reconciliations and shard paths are recorded in `data/pesticides/crops/index.json`. Rebuild with `python scripts/prepare-pur-crops.py /path/to/annual-zip-directory --edition YYYY` (files named YYYY.zip).
