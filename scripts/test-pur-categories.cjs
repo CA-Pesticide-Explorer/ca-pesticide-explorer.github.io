@@ -20,5 +20,5 @@ if(m.edition===2024){
 }
 const html=fs.readFileSync(path.join(root,"california-pesticides.html"),"utf8");
 for(const id of ["pur-overview","pur-map","pur-counties","pur-statewide","pur-categories","pur-data"])assert(html.includes('id="'+id+'"')&&html.includes('href="#'+id+'"'),id);
-for(const f of fs.readdirSync(root).filter(n=>n.endsWith(".html")))assert(fs.readFileSync(path.join(root,f),"utf8").includes("assets/js/dashboard-navigation.js?v=20270101"),f);
+for(const f of fs.readdirSync(root).filter(n=>n.endsWith(".html")))assert(fs.readFileSync(path.join(root,f),"utf8").includes("assets/js/dashboard-navigation.js?v=20270101-hover"),f);
 console.log("PUR category totals, published example and section links passed.");

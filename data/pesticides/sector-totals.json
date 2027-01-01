@@ -1,0 +1,76 @@
+{
+  "edition": 2024,
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "source": "https://files.cdpr.ca.gov/pub/outgoing/pur/data/2024_pur_report_textfiles.zip",
+  "report": "https://www.cdpr.ca.gov/wp-content/uploads/2026/10/2024_pur_annual_report.pdf#page=23",
+  "archiveSha256": "bd8731372db1959490239aaaf79df88cf455a34d73e76159148ccd9ce46d5694",
+  "sourceMembers": {
+    "2024_pur_report_textfiles/Pesticide_use_annual_report_2024_data_summary/table16_general_use_categories.txt": "b51ed1e7f9abca8b53d7deb60ddc83adc57537a434618ad9af35897c44107e95",
+    "2024_pur_report_textfiles/Pesticide_use_annual_report_2024_data_summary/table15_county_rank.txt": "cb1e5139926a8398f4a41a2f9eb3f6352d3eec27492233d93f2be915aa37a223"
+  },
+  "sectors": [
+    {
+      "id": "production_agriculture",
+      "label": "Production agriculture",
+      "color": "#276e65"
+    },
+    {
+      "id": "post_harvest",
+      "label": "Post-harvest treatment",
+      "color": "#c28655"
+    },
+    {
+      "id": "structural",
+      "label": "Structural pest control",
+      "color": "#77649c"
+    },
+    {
+      "id": "landscape",
+      "label": "Landscape maintenance",
+      "color": "#729c83"
+    },
+    {
+      "id": "rights_of_way",
+      "label": "Rights of way",
+      "color": "#6086a8"
+    },
+    {
+      "id": "lumber",
+      "label": "Treated lumber",
+      "color": "#a27c5b"
+    },
+    {
+      "id": "industrial_water",
+      "label": "Industrial water",
+      "color": "#4e9aac"
+    },
+    {
+      "id": "other",
+      "label": "All other uses",
+      "color": "#848b95"
+    }
+  ],
+  "reconciliation": {
+    "2023": {
+      "countyTextSum": "176325587.0817576272",
+      "sectorTotal": "176325587.08175763"
+    },
+    "2024": {
+      "countyTextSum": "179096064.9406215420",
+      "sectorTotal": "179096064.94062155"
+    }
+  },
+  "validation": "Eight general-use category totals sum to annual statewide total within 0.01 lb; latest two county text totals independently reconcile within 0.01 lb.",
+  "note": "2024 report PDF Table 15 prints a 2023 total of 175,325,587 lb, but its 58 underlying county text rows sum to 176,325,587 lb, matching Table 16. This chart uses Table 16 and the verified text values; the PDF total is not substituted."
+}

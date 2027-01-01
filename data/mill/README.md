@@ -18,3 +18,6 @@ Independent analysis by California Pesticide Data Explorer. Not an official DPR 
 
 ## Visible dashboard window
 The dashboard and `pounds-sold-2016-2026.csv` download cover 2016-2025 complete calendar years plus 2026 partial. Only ingredient names with at least one record in this window are included in the download; original values and blanks remain intact. The full validated 2015-2026 file is retained and 2015 is the comparison baseline only for 2016. Reproduce the public window with `python scripts/export-pesticide-dashboard-windows.py`.
+
+## Sales concentration and ten-year change
+The Pareto chart uses the latest complete reporting year, excluding negative corrections from the positive-volume denominator. The two change charts use the same latest complete year and the year ten calendar years earlier; exact ingredient names must be reported in both years, and missing reports remain unknown. Share change is calculated in percentage points using each year's statewide net reported total (including negative values). These are descriptive sales measures, not measures of applied pesticide use or health risk. Refresh the full snapshot, rolling comparison baseline, current-year completeness flag and associated regression test together when a new release is verified.

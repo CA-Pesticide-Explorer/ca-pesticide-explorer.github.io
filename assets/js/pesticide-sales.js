@@ -143,6 +143,7 @@
     const totalRecords=d3.sum(rows,r=>sourceYears.filter(y=>r.values[y]!==null).length);
     if(totalRecords!==10949)throw Error("Unexpected source record count");
     for(const year of sourceYears){const valid=rows.filter(r=>r.values[year]!==null);totalByYear.set(year,d3.sum(valid,r=>r.values[year]));countByYear.set(year,valid.length)}
+    PesticideSalesComparisons.render(rows,sourceYears,partial);
     rows=rows.filter(r=>years.some(y=>r.values[y]!==null));
     selectedIngredient=rows.filter(r=>r.values[initialYear]!==null).slice().sort((a,b)=>d3.descending(a.values[initialYear],b.values[initialYear]))[0].name;
     const yearSel=el("year");yearSel.replaceChildren(...years.slice().reverse().map(y=>new Option(y===partial?String(y)+'*':String(y),y)));yearSel.value=String(initialYear);

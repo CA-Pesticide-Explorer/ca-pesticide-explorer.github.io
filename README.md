@@ -10,9 +10,9 @@ An interactive, noncommercial proof of concept for making California's publicly 
 
 | Dashboard | Explore | Source & methodology |
 | --- | --- | --- |
-| Pesticide Use Atlas | [Map, active ingredient and COMTRS sections](https://ca-pesticide-explorer.github.io/california-pesticides.html) | [PUR public archive](https://files.cdpr.ca.gov/pub/outgoing/pur_archives/) · [Notes](data/pesticides/README.md) |
-| 1,3-D Use & Fumigation Trends | [Quarterly use, crops and regions](https://ca-pesticide-explorer.github.io/1-3-d-fumigation.html) | [DPR public 1,3-D summary](https://www.cdpr.ca.gov/environmental-monitoring/air-monitoring/) · [Notes](data/fumigation/README.md) |
-| Pesticide Sales | [Year-over-year pounds sold](https://ca-pesticide-explorer.github.io/california-pesticide-sales.html) | [MillPay public data](https://apps.cdpr.ca.gov/docs/mill/) · [Notes](data/mill/README.md) |
+| Pesticide Use Atlas | [Maps, ingredients, categories, crops and use sectors](https://ca-pesticide-explorer.github.io/california-pesticides.html) | [PUR public archive](https://files.cdpr.ca.gov/pub/outgoing/pur_archives/) · [Notes](data/pesticides/README.md) |
+| 1,3-D Use & Fumigation Trends | [Monthly use, prior decade maximum, crops and regions](https://ca-pesticide-explorer.github.io/1-3-d-fumigation.html) | [DPR public 1,3-D summary](https://www.cdpr.ca.gov/environmental-monitoring/air-monitoring/) · [Notes](data/fumigation/README.md) |
+| Pesticide Sales | [Annual sales, top-20 Pareto and decade comparisons](https://ca-pesticide-explorer.github.io/california-pesticide-sales.html) | [MillPay public data](https://apps.cdpr.ca.gov/docs/mill/) · [Notes](data/mill/README.md) |
 | Air Monitoring Network | [Sampling, detections and monitoring trends](https://ca-pesticide-explorer.github.io/air-monitoring.html) | [PAMR](https://www.cdpr.ca.gov/environmental-monitoring/air-monitoring/) · [Notes](data/air-monitoring/README.md) |
 | Surface Water Pesticide Atlas | [Water and sediment monitoring](https://ca-pesticide-explorer.github.io/surface-water.html) | [SURF](https://www.cdpr.ca.gov/environmental-monitoring/surface-water/) · [Notes](data/surface-water/README.md) |
 | Groundwater Monitoring Atlas | [Well monitoring and detections](https://ca-pesticide-explorer.github.io/groundwater.html) | [WIDB](https://calpip.cdpr.ca.gov/wellInventoryDatabase.cfm) · [Notes](data/groundwater/README.md) |
@@ -23,7 +23,7 @@ An interactive, noncommercial proof of concept for making California's publicly 
 ## What the prototype demonstrates
 
 - Interactive maps, county drill-down, active ingredient filters and comparable reporting periods.
-- Consistent, responsive D3 visualizations, including accessible labels and reduced-motion controls.
+- Consistent, responsive D3 visualizations, including accessible labels and reduced-motion controls. Hover over navigation titles to reveal section links; use ArrowDown with a keyboard or tap on touch screens.
 - Reproducible public-data processing, source citations and explicit reporting limitations.
 - A static architecture that can be reviewed and hosted without a database or authenticated internal data connection.
 

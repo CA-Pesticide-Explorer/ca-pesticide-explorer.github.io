@@ -55,6 +55,7 @@
   svg.selectAll("circle").data(data).join("circle").attr("cx",d=>x(d.year)).attr("cy",d=>y(d[metric])).attr("r",d=>selected.includes(d)?6:4).attr("fill",d=>selected.includes(d)?"#176d69":"#fffdf9").attr("stroke","#176d69").attr("stroke-width",2).attr("tabindex",0).attr("role","img").attr("aria-label",d=>d.year+": "+fmt(d[metric])+" "+unit()).on("pointerenter",(_,d)=>describe(d)).on("focus",(_,d)=>describe(d)).on("click",(_,d)=>describe(d));
   const a=series.get(id).get(from),b=series.get(id).get(to);
   $("categoryPoint").textContent=from+": "+fmt(a[metric])+" → "+to+": "+fmt(b[metric])+" "+unit()+" ("+signed(change(a[metric],b[metric]).pct,"%")+")";
+  if(window.PurCategoryDrivers)window.PurCategoryDrivers.update({metadata,category:id,categoryLabel:label(id),from,to,metric,categoryTotals:{from:a[metric],to:b[metric]}});
  }
  function reset(){ $("categoryFrom").value=metadata.years[0];$("categoryTo").value=metadata.years.at(-1);$("categoryMetric").value="pounds";$("categorySelect").value=metadata.categories[0].id;render(); }
  Promise.all([fetch("data/pesticides/category-totals.json").then(r=>{if(!r.ok)throw Error("metadata");return r.json();}),PublicDataSecurity.csv("data/pesticides/category-totals.csv",d=>({category:d.category,year:+d.year,pounds:d.pounds===""?NaN:+d.pounds,acres:d.acres===""?NaN:+d.acres}))]).then(([m,rows])=>{

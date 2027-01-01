@@ -13,6 +13,7 @@ function clickMarks(s,label,select){s.attr("tabindex",0).attr("role","button").a
 function readout(s,fn){s.on("pointerenter",(_,d)=>fn(d)).on("focus",(_,d)=>fn(d))}
 function choose(key,value){state[key]=state[key]===String(value)?"all":String(value);el(key).value=state[key];render();}
 let data,geo,project,path;
+let historical=[];
 function option(id,values,label=String){const select=el(id),old=select.value;for(const x of values)select.add(new Option(label(x),x));select.value=old;}
 function subset(){return data.filter(d=>(state.year==="all"||d.year===+state.year)&&(state.period==="all"||d.month<=9)&&(state.month==="all"||d.month===+state.month)&&["region","county","crop","ffm"].every(k=>state[k]==="all"||state[k]===d[k]));}
 function blank(svg,msg){svg.append("text").attr("class","chart-empty").attr("x","50%").attr("y","50%").attr("text-anchor","middle").text(msg)}
@@ -20,21 +21,38 @@ function chartUnit(svg,w,h,key){svg.append("text").attr("x",w/2).attr("y",h-7).a
 function trend(rows,key){
  const svg=d3.select("#trend");svg.selectAll("*").remove();
  const activeYears=years.filter(y=>state.year==="all"||+state.year===y);
+ const currentYear=state.year==="all"?years.at(-1):+state.year;
  const maxMonth=state.period==="matched"?9:12,shownMonths=state.month==="all"?d3.range(1,maxMonth+1):[+state.month];
- const dataByYear=activeYears.map(y=>({year:y,points:shownMonths.filter(m=>m<=(y===2026?9:12)).map(m=>{const rs=rows.filter(d=>d.year===y&&d.month===m);return {year:y,month:m,value:rs.length?total(rs,key):(key==="treated_acres"?null:0),count:rs.length}})}));
- const keyNode=el("yearKey");keyNode.replaceChildren(...activeYears.map(y=>{const s=document.createElement("span"),i=document.createElement("i");i.style.background=colors[y];s.append(i,document.createTextNode(y+(y===2026?" partial":"")));return s;}));
- const yearTotals=el("yearTotals");yearTotals.replaceChildren(...activeYears.map(y=>{const d=document.createElement("div"),rs=rows.filter(r=>r.year===y),allowed=shownMonths.some(m=>m<=(y===2026?9:12)),t=total(rs,key),lab=document.createElement("small"),strong=document.createElement("strong"),sub=document.createElement("small");lab.textContent=y+(y===2026?" · partial":"");strong.textContent=allowed?(t===null?"Unavailable":fmt.format(t)):"Unpublished";strong.style.color=colors[y];sub.textContent=defs[key].unit+" · "+(state.month!=="all"?months[+state.month-1]:state.period==="matched"?"Jan–Sep":y===2026?"Jan–Sep":"Jan–Dec");d.append(lab,strong,sub);return d;}));
+ const series=FumigationMonthlyTrend.construct({quarterly:data,history:historical,coverage:{2024:12,2025:12,2026:9},currentYear,months:shownMonths,metric:key,filters:state});
+ const barColor="#8c4e35",lineColor="#45697a",diamondColor="#564c64";
+ const legend=(label,klass)=>{const s=document.createElement("span"),i=document.createElement("i");i.className=klass;s.append(i,document.createTextNode(label));return s;};
+ const available=series.available,coverage=available.length===10?"10 prior years · "+available[0]+"–"+available.at(-1):available.length?available.length+" available year"+(available.length===1?"":"s")+" · "+available[0]+(available.length>1?"–"+available.at(-1):""):"no comparable prior data";
+ el("yearKey").replaceChildren(legend(currentYear+(currentYear===2026?" (partial)":"")+" bars","trend-key-current"),legend((currentYear-1)+" dashed"+(series.previous.some(p=>p.value!==null)?"":" (unavailable)"),"trend-key-previous"),legend("Prior maximum · "+coverage,"trend-key-maximum"));
+ const yearTotals=el("yearTotals");yearTotals.replaceChildren(...activeYears.map(y=>{const d=document.createElement("div"),rs=rows.filter(r=>r.year===y),allowed=shownMonths.some(m=>m<=(y===2026?9:12)),t=total(rs,key),lab=document.createElement("small"),strong=document.createElement("strong"),sub=document.createElement("small");lab.textContent=y+(y===2026?" · partial":"");strong.textContent=allowed?(t===null?"Unavailable":fmt.format(t)):"Unpublished";strong.style.color=y===currentYear?barColor:y===currentYear-1?lineColor:colors[y];sub.textContent=defs[key].unit+" · "+(state.month!=="all"?months[+state.month-1]:state.period==="matched"?"Jan–Sep":y===2026?"Jan–Sep":"Jan–Dec");d.append(lab,strong,sub);return d;}));
  const m={left:70,right:28,top:20,bottom:48},w=1050-m.left-m.right,h=340-m.top-m.bottom,g=svg.append("g").attr("transform",`translate(${m.left},${m.top})`);
- const x=d3.scalePoint().domain(shownMonths).range([0,w]).padding(.45),flat=dataByYear.flatMap(d=>d.points),y=d3.scaleLinear().domain([0,d3.max(flat,d=>d.value)||1]).nice().range([h,0]);
+ const x=d3.scalePoint().domain(shownMonths).range([0,w]).padding(.5),flat=[...series.current,...series.previous,...series.maxima].filter(d=>d.value!==null),y=d3.scaleLinear().domain([Math.min(0,d3.min(flat,d=>d.value)??0),Math.max(1,d3.max(flat,d=>d.value)??0)]).nice().range([h,0]);
  g.append("g").attr("class","axis chart-grid").call(d3.axisLeft(y).ticks(5).tickSize(-w).tickFormat(compact));
  g.append("g").attr("class","axis").attr("transform",`translate(0,${h})`).call(d3.axisBottom(x).tickFormat(i=>months[i-1]));
+ const barWidth=Math.min(54,x.step()*.53);
+ const limitation=d=>d.source==="Annual PUR archive"?(d.undatedRecords?" · "+fmt.format(d.undatedPounds)+" lb unassigned in this year (missing application date)":"")+(d.missingPoundsRecords?" · "+fmt.format(d.missingPoundsRecords)+" dated records without pounds this month":""):"";
+ const pointLabel=d=>d.year+" "+months[d.month-1]+": "+display(d.value,key)+" · "+d.source+(d.count?"":" · no matching reported records")+limitation(d);
+ const showPoint=d=>el("trendReadout").textContent=pointLabel(d);
+ const attach=(marks,role,describe,show)=>{marks.attr("data-series",role);clickMarks(marks,describe,d=>choose("month",d.month));readout(marks,show);marks.append("title").text(describe);};
+ const bars=g.selectAll(".trend-bar").data(series.current.filter(d=>d.value!==null)).join("rect").attr("class","trend-bar").attr("x",d=>x(d.month)-barWidth/2).attr("y",d=>Math.min(y(0),y(d.value))-(d.value===0?1:0)).attr("width",barWidth).attr("height",d=>Math.max(1,Math.abs(y(d.value)-y(0)))).attr("rx",2).attr("fill",barColor);
+ attach(bars,"current",pointLabel,showPoint);
  const line=d3.line().defined(d=>d.value!==null).x(d=>x(d.month)).y(d=>y(d.value));
- for(const series of dataByYear){g.append("path").datum(series.points).attr("d",line).attr("fill","none").attr("stroke",colors[series.year]).attr("stroke-width",3).attr("stroke-dasharray",series.year===2026?"6 4":null);
- const points=g.selectAll(".point"+series.year).data(series.points.filter(d=>d.value!==null)).join("circle").attr("class","trend-dot point"+series.year).attr("cx",d=>x(d.month)).attr("cy",d=>y(d.value)).attr("r",5).attr("fill",colors[series.year]);
- clickMarks(points,d=>d.year+" "+months[d.month-1]+": "+display(d.value,key),d=>choose("month",d.month));readout(points,d=>el("trendReadout").textContent=d.year+" "+months[d.month-1]+": "+display(d.value,key)+(d.count?"":" · no matching reported records"));}
- if(!rows.length)blank(svg,"No matching reported records");
+ g.append("path").datum(series.previous).attr("d",line).attr("class","trend-prior-line").attr("fill","none").attr("stroke",lineColor).attr("stroke-width",3).attr("stroke-dasharray","7 5").attr("pointer-events","none");
+ const prior=g.selectAll(".trend-prior").data(series.previous.filter(d=>d.value!==null)).join("circle").attr("class","trend-dot trend-prior").attr("cx",d=>x(d.month)).attr("cy",d=>y(d.value)).attr("r",5).attr("fill",lineColor);
+ attach(prior,"previous",pointLabel,showPoint);
+ const maximumLabel=d=>"Highest prior value · "+months[d.month-1]+" "+d.tiedYears.join(", ")+": "+display(d.value,key)+" · "+d.coverageYears+" of 10 prior years available"+(d.tiedYears.length>1?" · tied years":"")+" · "+d.source+limitation(d);
+ // Slight horizontal offset preserves both targets if the previous-year point is the maximum.
+ const diamonds=g.selectAll(".trend-maximum").data(series.maxima).join("path").attr("class","trend-dot trend-maximum").attr("d",d3.symbol().type(d3.symbolDiamond).size(100)).attr("transform",d=>`translate(${x(d.month)+10},${y(d.value)})`).attr("fill",diamondColor);
+ attach(diamonds,"maximum",maximumLabel,d=>el("trendReadout").textContent=maximumLabel(d));
+ if(!flat.length)blank(svg,"No comparable reported values");
  chartUnit(svg,1050,340,key);
- el("trendReadout").textContent=(state.period==="matched"?"Matched months in all available years. ":"2026 October–December unpublished; no values are plotted. ")+defs[key].label+". Select a point to filter its month.";
+ const sourceText=series.useArchive&&historical.length?"Historical statewide physical pounds are sums of dated annual PUR records before 2024, with the quarterly workbook used from 2024 onward. Some annual records lack dates or pounds; their use cannot be assigned to a month, so the diamond is the highest available reported monthly amount, not necessarily the true maximum. Annual archive and quarterly snapshots may differ due to revisions.":"Historical comparisons are limited to matching published quarterly data (2024 onward); the annual archives support statewide physical pounds only.";
+ el("trendCoverage").textContent="Prior maximum: "+coverage+". "+sourceText+(state.period==="matched"&&state.month==="all"?" Choose All reported months to show October–December historical comparisons.":"")+(currentYear===2026?" October–December 2026 are unpublished.":"");
+ el("trendReadout").textContent=defs[key].label+". Hover or focus a bar, point or diamond for the year and amount; select to filter the month.";
 }
 function ranking(rows,key,dimension,svgId,readId){
  const svg=d3.select("#"+svgId);svg.selectAll("*").remove();const label=s=>dimension==="ffm"?(s==="Unknown"?"Unknown code":"FFM "+s):s;
@@ -78,6 +96,10 @@ function render(){
 try{
  [data,geo]=await Promise.all([PublicDataSecurity.csv("data/fumigation/quarterly-use-2024-2026q3.csv",d=>({...d,year:+d.year,month:+d.month,records:+d.records,pounds_ai:+d.pounds_ai,adjusted_pounds:+d.adjusted_pounds,treated_acres:d.treated_acres===""?null:+d.treated_acres,acre_records:+d.acre_records})),d3.json("data/pesticides/ca-counties-2024.geojson")]);
  if(data.length!==1119||d3.sum(data,d=>d.records)!==8775||geo.features.length!==58||data.some(d=>!years.includes(d.year)||d.month<1||d.month>12||d.year===2026&&d.month>9||!geo.features.some(f=>f.properties.county===d.county)))throw Error("Unexpected source snapshot");
+ try{
+  historical=await PublicDataSecurity.csv("data/fumigation/historical-statewide-monthly.csv",d=>({year:+d.year,month:+d.month,pounds_ai:d.pounds_ai===""?null:+d.pounds_ai,valid_pounds_records:+d.valid_pounds_records,missing_pounds_records:+d.missing_pounds_records,undated_pounds_ai:+d.undated_pounds_ai,undated_records:+d.undated_records}));
+  if(historical.length!==120||new Set(historical.map(d=>d.year+"-"+d.month)).size!==historical.length||historical.some(d=>d.year<2014||d.year>2023||d.month<1||d.month>12||(d.pounds_ai!==null&&!Number.isFinite(d.pounds_ai))||![d.valid_pounds_records,d.missing_pounds_records,d.undated_records].every(n=>Number.isSafeInteger(n)&&n>=0)||!Number.isFinite(d.undated_pounds_ai)))throw Error("Unexpected historic archive aggregate");
+ }catch(error){historical=[];console.warn("Annual PUR history unavailable; quarterly comparison retained.",error);}
  geo.features.forEach(f=>{if(d3.geoArea(f)>2*Math.PI){const polys=f.geometry.type==="Polygon"?[f.geometry.coordinates]:f.geometry.coordinates;polys.forEach(poly=>poly.forEach(ring=>ring.reverse()))}});
  project=d3.geoConicConformal().parallels([34,40.5]).rotate([120,0]).center([0,37.25]).fitExtent([[48,15],[486,551]],geo);path=d3.geoPath(project);
  option("month",d3.range(1,13),m=>months[m-1]);for(const k of ["region","county","crop","ffm"])option(k,[...new Set(data.map(d=>d[k]))].sort(),s=>k==="ffm"&&s!=="Unknown"?"FFM "+s:s);
