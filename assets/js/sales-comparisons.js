@@ -16,6 +16,7 @@
     const pareto=positive.map(r=>({name:r.name,value:r.values[end]}))
       .sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name)).slice(0,20)
       .map(r=>({...r,share:100*r.value/positiveTotal,cumulative:100*(cumulative+=r.value)/positiveTotal}));
+    const milestones=[5,10,20].filter(rank=>rank<=pareto.length).map(rank=>({rank,...pareto[rank-1]}));
     const paired=rows.filter(r=>Number.isFinite(r.values[end])&&Number.isFinite(r.values[start])).map(r=>{
       const before=r.values[start],after=r.values[end];
       return {name:r.name,before,after,absolute:after-before,
@@ -26,7 +27,7 @@
       return [...paired.filter(r=>r[key]>0).sort((a,b)=>b[key]-a[key]||a.name.localeCompare(b.name)).slice(0,10),
         ...paired.filter(r=>r[key]<0).sort((a,b)=>b[key]-a[key]||a.name.localeCompare(b.name)).slice(-10)];
     }
-    return {start,end,startTotal,endTotal,positiveTotal,pareto,paired:paired.length,
+    return {start,end,startTotal,endTotal,positiveTotal,pareto,milestones,paired:paired.length,
       startOnly:startRows.length-paired.length,endOnly:endRows.length-paired.length,
       absolute:extremes("absolute"),share:extremes("share")};
   }
@@ -51,34 +52,44 @@
       for(const column of columns)tr.append("td").text(column);
     }
     el("paretoHeading").textContent="Top 20 ingredients · "+m.end;
-    el("paretoSummary").textContent="The 20 largest positive reported amounts represent "+m.pareto.at(-1).cumulative.toFixed(1)+"% of all positive reported pounds in "+m.end+".";
+    el("paretoSummary").textContent=m.end+" · "+m.milestones.map(d=>"Top "+d.rank+": "+d.cumulative.toFixed(1)+"%").join(" · ")+" of all positive reported pounds sold.";
     const period=m.start+"–"+m.end;
     el("absHeading").textContent="Change in pounds · "+period;
     el("shareHeading").textContent="Change in share · "+period;
     document.querySelectorAll(".sales-pair-note").forEach(n=>n.textContent="Comparisons use "+whole.format(m.paired)+" names reported in both years. "+whole.format(m.startOnly)+" names have a record only in "+m.start+" and "+whole.format(m.endOnly)+" only in "+m.end+"; those are excluded rather than treated as zero.");
-    // Horizontal Pareto: descending reported pounds with cumulative percentage on the top scale.
+    // Conventional Pareto: descending vertical bars, cumulative share on the right.
     {
-      const svg=d3.select("#paretoChart"),W=1100,left=340,right=52,top=54,rowH=30,bottom=51,H=top+rowH*m.pareto.length+bottom,w=W-left-right,h=rowH*m.pareto.length;
+      const svg=d3.select("#paretoChart"),W=1100,left=80,right=80,top=47,bottom=214,H=615,w=W-left-right,h=H-top-bottom;
       svg.selectAll("*").remove();
       svg.attr("viewBox","0 0 "+W+" "+H);
       const g=svg.append("g").attr("transform","translate("+left+","+top+")");
-      const x=d3.scaleLinear().domain([0,d3.max(m.pareto,d=>d.value)]).nice().range([0,w]);
-      const p=d3.scaleLinear().domain([0,100]).range([0,w]);
-      const y=d3.scaleBand().domain(m.pareto.map(d=>d.name)).range([0,h]).padding(.25);
-      const cy=d=>y(d.name)+y.bandwidth()/2;
-      g.append("g").attr("class","axis grid").attr("transform","translate(0,"+h+")")
-        .call(d3.axisBottom(x).ticks(6).tickFormat(compact).tickSize(-h));
-      g.append("g").attr("class","axis sales-percent-axis").call(d3.axisTop(p).tickValues([0,20,40,60,80,100]).tickFormat(d=>d+"%"));
-      g.selectAll(".name").data(m.pareto).join("text").attr("class","chart-label").attr("x",-12).attr("y",cy).attr("dy",".35em").attr("text-anchor","end").text(d=>shorten(d.name,45)).append("title").text(d=>d.name);
+      const x=d3.scaleBand().domain(m.pareto.map(d=>d.name)).range([0,w]).padding(.14);
+      const y=d3.scaleLinear().domain([0,d3.max(m.pareto,d=>d.value)]).nice().range([h,0]);
+      const p=d3.scaleLinear().domain([0,100]).range([h,0]);
+      const cx=d=>x(d.name)+x.bandwidth()/2;
+      g.append("g").attr("class","axis grid").call(d3.axisLeft(y).ticks(5).tickFormat(compact).tickSize(-w));
+      g.append("g").attr("class","axis pareto-pounds-axis").call(d3.axisLeft(y).ticks(0));
+      g.append("g").attr("class","axis sales-percent-axis").attr("transform","translate("+w+",0)").call(d3.axisRight(p).tickValues([0,25,50,75,100]).tickFormat(d=>d+"%"));
+      g.append("line").attr("x1",0).attr("x2",w).attr("y1",h).attr("y2",h).attr("stroke","#aeb6af");
+      const ticks=g.selectAll(".pareto-ingredient-label").data(m.pareto).join("text").attr("class","pareto-ingredient-label")
+        .attr("transform",d=>"translate("+cx(d)+","+(h+13)+") rotate(-52)").attr("text-anchor","end")
+        .attr("dy",".24em").text(d=>shorten(d.name,38));
+      ticks.append("title").text(d=>d.name);
       const label=d=>d.name+": "+lbs.format(d.value)+" lb; "+d.share.toFixed(2)+"% of positive reported pounds; cumulative "+d.cumulative.toFixed(2)+"%.";
       const reveal=d=>el("paretoReadout").textContent=label(d);
-      const bars=g.selectAll("rect.pareto-bar").data(m.pareto).join("rect").attr("class","bar pareto-bar").attr("x",0).attr("y",d=>y(d.name)).attr("width",d=>x(d.value)).attr("height",y.bandwidth()).attr("rx",3).attr("fill",colors.rank);
+      const bars=g.selectAll("rect.pareto-bar").data(m.pareto).join("rect").attr("class","bar pareto-bar").attr("x",d=>x(d.name)).attr("y",d=>y(d.value)).attr("width",x.bandwidth()).attr("height",d=>Math.max(1,h-y(d.value))).attr("rx",2).attr("fill",colors.rank);
       readMark(bars,label,reveal);
-      g.append("path").datum(m.pareto).attr("d",d3.line().x(d=>p(d.cumulative)).y(cy)).attr("fill","none").attr("stroke",colors.line).attr("stroke-width",2.4).attr("pointer-events","none");
-      const points=g.selectAll("circle.pareto-point").data(m.pareto).join("circle").attr("class","bar pareto-point").attr("cx",d=>p(d.cumulative)).attr("cy",cy).attr("r",4.5).attr("fill",colors.line).attr("stroke","#fff").attr("stroke-width",1.3);
+      g.append("path").datum(m.pareto).attr("class","pareto-cumulative-line").attr("d",d3.line().x(cx).y(d=>p(d.cumulative))).attr("fill","none").attr("stroke",colors.line).attr("stroke-width",2.8).attr("pointer-events","none");
+      const milestoneNames=new Set(m.milestones.map(d=>d.name));
+      const points=g.selectAll("circle.pareto-point").data(m.pareto).join("circle").attr("class","bar pareto-point").attr("cx",cx).attr("cy",d=>p(d.cumulative)).attr("r",d=>milestoneNames.has(d.name)?5.7:4.2).attr("fill",colors.line).attr("stroke","#fff").attr("stroke-width",1.4);
       readMark(points,label,reveal);
-      svg.append("text").attr("class","chart-label sales-percent-title").attr("x",left).attr("y",14).text("Cumulative share of positive reported pounds (%)");
-      svg.append("text").attr("class","chart-label").attr("x",left).attr("y",H-9).text("Reported pounds sold");
+      const labels=g.selectAll(".pareto-milestone").data(m.milestones).join("text").attr("class","pareto-milestone").attr("data-rank",d=>d.rank)
+        .attr("x",cx).attr("y",d=>p(d.cumulative)-25).attr("text-anchor","middle").attr("aria-label",d=>"Top "+d.rank+" ingredients: "+d.cumulative.toFixed(1)+"% of positive reported pounds sold");
+      labels.append("tspan").attr("x",cx).text(d=>"Top "+d.rank);
+      labels.append("tspan").attr("x",cx).attr("dy","1.25em").text(d=>d.cumulative.toFixed(1)+"%");
+      svg.append("text").attr("class","chart-label").attr("x",left).attr("y",21).text("Reported pounds sold (lb)");
+      svg.append("text").attr("class","chart-label sales-percent-title").attr("x",W-right).attr("y",21).attr("text-anchor","end").text("Cumulative share of positive reported pounds (%)");
+      svg.append("text").attr("class","chart-label").attr("x",left+w/2).attr("y",H-10).attr("text-anchor","middle").text("Active ingredient");
       table("paretoTable",m.pareto,[d=>lbs.format(d.value),d=>d.share.toFixed(2)+"%",d=>d.cumulative.toFixed(2)+"%"]);
       el("paretoReadout").textContent=el("paretoSummary").textContent+" Hover or focus any bar or dot for details.";
     }

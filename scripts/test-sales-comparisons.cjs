@@ -15,6 +15,8 @@ const m=buildModel(rows,years,partial);
 assert.equal(m.end,partial-1);
 assert.equal(m.start,m.end-10);
 assert.equal(m.pareto.length,20);
+assert.deepEqual(m.milestones.map(d=>d.rank),[5,10,20]);
+for(const d of m.milestones)assert.equal(d.cumulative,m.pareto[d.rank-1].cumulative);
 assert.ok(m.pareto.every((d,i)=>i===0||d.value<=m.pareto[i-1].value&&d.cumulative>=m.pareto[i-1].cumulative));
 assert.ok(m.pareto.at(-1).cumulative<=100+1e-9);
 assert.equal(m.absolute.length,20);
@@ -33,6 +35,7 @@ if(crypto.createHash('sha256').update(buffer).digest('hex')==='baf36f896d832cc07
   assert.ok(Math.abs(m.startTotal-978303391.9309394)<.001);
   assert.ok(Math.abs(m.positiveTotal-714257643.9500772)<.001);
   assert.ok(Math.abs(m.pareto.at(-1).cumulative-79.4892736141618)<1e-9);
+  assert.deepEqual(m.milestones.map(d=>d.cumulative.toFixed(1)),["55.1","67.8","79.5"]);
 }
 const synthetic=buildModel([
   {name:'A',values:{2020:5,2030:10}},{name:'B',values:{2020:null,2030:2}},
@@ -42,4 +45,5 @@ const synthetic=buildModel([
 assert.equal(synthetic.paired,3);assert.equal(synthetic.startOnly,1);assert.equal(synthetic.endOnly,1);
 assert.equal(synthetic.endTotal,11);assert.equal(synthetic.positiveTotal,12);
 assert.equal(synthetic.pareto.at(-1).cumulative,100);
+assert.deepEqual(synthetic.milestones,[]);
 console.log("MillPay: public ten-year comparison data validated");
