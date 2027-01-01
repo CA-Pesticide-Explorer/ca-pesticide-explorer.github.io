@@ -1,0 +1,73 @@
+{
+  "edition": 2024,
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "source": "https://files.cdpr.ca.gov/pub/outgoing/pur/data/2024_pur_report_textfiles.zip",
+  "summaryPage": "https://www.cdpr.ca.gov/pesticide-use-in-california/pesticide-use-reporting/pesticide-use-reporting-2024-summary-data/",
+  "archiveSha256": "bd8731372db1959490239aaaf79df88cf455a34d73e76159148ccd9ce46d5694",
+  "sourceMembers": {
+    "2024_pur_report_textfiles/Pesticide_use_annual_report_2024_data_summary/table1_10yr_1yr_changes_by_category_lbs.txt": "4da533a2cab24ec762805baf2eb63069dfbd4c5e07ce36f25ad88628ac654571",
+    "2024_pur_report_textfiles/Pesticide_category_lists/biopesticides_pounds_applied.txt": "c5380fabac623d4e8a3b30b328ddc0baa16741919f6ea76849196b86d539491a",
+    "2024_pur_report_textfiles/Pesticide_category_lists/oils_pounds_applied.txt": "57d4695aaf62962120a89ed6436d7ed680eb702ed7a9f1c96fd1242c8e40c58a",
+    "2024_pur_report_textfiles/Pesticide_category_lists/carcinogens_pounds_applied.txt": "3a8e35ea4219f2849bdf6ad441a11c747ca98e1aaec9bfbeb7e6272b8f3b2e05",
+    "2024_pur_report_textfiles/Pesticide_category_lists/cholinesterase_inhibitors_pounds_applied.txt": "841a9fb4ae2daf11a7606e6d4e11a694f35028846d0005e1f37c0e7f4d33f435",
+    "2024_pur_report_textfiles/Pesticide_category_lists/fumigants_pounds_applied.txt": "69939738d5e4f460b8be72d1cd65b52ea97049af8262a7a3986137c61487e4f0",
+    "2024_pur_report_textfiles/Pesticide_category_lists/groundwater_contaminants_pounds_applied.txt": "9579a653d88e47e437a6742e307eda8d10385f1ab782cdfb3df7e3c37d3350ff",
+    "2024_pur_report_textfiles/Pesticide_category_lists/reproductive_toxins_pounds_applied.txt": "c32dc1720377b016b6efafa06324694fa9c1ff6e5939a0a9a6732748cb162123",
+    "2024_pur_report_textfiles/Pesticide_category_lists/toxic_air_contaminants_pounds_applied.txt": "842a00470ba3650b057f6c5a7b23f7daa101d011682b853d4efe9a509bf27928",
+    "2024_pur_report_textfiles/Pesticide_use_annual_report_2024_data_summary/table2_10yr_1yr_changes_by_category_acres.txt": "1193de3e7da2bbaf8e7e85acf2c43ec05d5a08b86d965156238604aea0801af1",
+    "2024_pur_report_textfiles/Pesticide_category_lists/biopesticides_acres_treated.txt": "924adc5e68710580e959633ad8858356417e620888bae400119488f81a54452d",
+    "2024_pur_report_textfiles/Pesticide_category_lists/oils_acres_treated.txt": "f51de44e91fc704ecc79d1fc68a40551b49265dc4940ad9dcea85602cb01bd83",
+    "2024_pur_report_textfiles/Pesticide_category_lists/carcinogens_acres_treated.txt": "321b72e8e8b749081836d0cfc6b3fc2385a343e5e2c795cc60d4b7225641513f",
+    "2024_pur_report_textfiles/Pesticide_category_lists/cholinesterase_inhibitors_acres_treated.txt": "4417cbcb54c74d133fbcefd35e354ba1f46d48e1da4d09cafefdf825f73e9ef8",
+    "2024_pur_report_textfiles/Pesticide_category_lists/fumigants_acres_treated.txt": "fef4ae4d9ee0569661220885693197ded55b56c12b14dad1a61427e673497d6b",
+    "2024_pur_report_textfiles/Pesticide_category_lists/groundwater_contaminants_acres_treated.txt": "ff5077261244087123021248709712afec9c78188c50233166abe14b11cc0b8c",
+    "2024_pur_report_textfiles/Pesticide_category_lists/reproductive_toxins_acres_treated.txt": "488ba3e18ed981109bd4aca381b39f14b307b106f6b42ee6225bd3123917f3fd",
+    "2024_pur_report_textfiles/Pesticide_category_lists/toxic_air_contaminants_acres_treated.txt": "aa48e0280b4043e840f9c4cb334a05d67c05294b0f04232aad762cac2dbe974e"
+  },
+  "categories": [
+    {
+      "id": "biopesticides",
+      "label": "Biopesticides"
+    },
+    {
+      "id": "oils",
+      "label": "Oils"
+    },
+    {
+      "id": "carcinogens",
+      "label": "Carcinogens"
+    },
+    {
+      "id": "cholinesterase_inhibitors",
+      "label": "Cholinesterase inhibitors"
+    },
+    {
+      "id": "fumigants",
+      "label": "Fumigants"
+    },
+    {
+      "id": "groundwater_contaminants",
+      "label": "Groundwater contaminants"
+    },
+    {
+      "id": "reproductive_toxins",
+      "label": "Reproductive toxins"
+    },
+    {
+      "id": "toxic_air_contaminants",
+      "label": "Toxic air contaminants"
+    }
+  ],
+  "validation": "All 32 one-/ten-year changes and percentages reproduced within 0.01 units and 0.0001 percentage points."
+}

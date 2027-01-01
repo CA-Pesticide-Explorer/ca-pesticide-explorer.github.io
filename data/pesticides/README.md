@@ -43,3 +43,25 @@ The statewide line defaults to the 10 exact annual statewide totals in Table 16 
 ## County COMTRS view
 
 The interactive county drill-down uses separate DPR 2025 PLSS geometry and public 2014–2024 archive agricultural records, with a selectable chemical code. See [section mapping methods and coverage](sections/README.md). These disclosed section-level amounts are intentionally not equated to the county totals above.
+
+## Statewide pesticide-category trends (2024 retrospective edition)
+
+The eight category time series in `category-totals.csv` use DPR's published
+annual Total rows from the 16 text tables under `Pesticide_category_lists`
+in the [2024 official report text ZIP](https://files.cdpr.ca.gov/pub/outgoing/pur/data/2024_pur_report_textfiles.zip).
+This is distinct from the public county archives and is not based on a
+current chemical classification applied retroactively to raw records.
+All 80 category/year pairs were reconciled with the one- and ten-year
+comparisons in the official Tables 1 and 2 (both absolute and relative
+changes for each metric). `category-totals.json` records source hashes and
+edition details. Category membership may overlap; acreage is cumulative,
+not unique treated land. Use trends are not risk or toxicity measurements.
+
+To refresh when a new annual edition appears, download the official report
+text ZIP to a temporary directory, then run
+`python scripts/prepare-pur-categories.py /path/to/edition.zip --edition YYYY`.
+The script fails on changes in the 10-year window, category filenames,
+missing/duplicate totals or discrepancy with the edition's comparison
+tables. Review any changed source schema before publishing. Selectors
+automatically use the validated edition's ten years. Do not deploy partial
+county or category releases as comparable full annual statistics.
